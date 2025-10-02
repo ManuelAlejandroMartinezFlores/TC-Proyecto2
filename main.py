@@ -10,8 +10,8 @@ def format_grammar(grammar:dict[str, list[list[str]]]) -> str:
     return '\n'.join([f'{k}\t->\t{' | '.join([' '.join(prod) for prod in grammar[k]])}' for k in grammar.keys()])
 
 def read_grammar(line:str) -> tuple[str, list[list[str]]]:
-    key, prods = line.split(' -> ')
-    return key, [prod.split(' ') for prod in prods.split(' | ')]
+    key, prods = line.split('->')
+    return key.strip(), [prod.strip().split(' ') for prod in prods.split('|')]
 
 if __name__ == '__main__':
     filename = input('nombre del archivo: ')
